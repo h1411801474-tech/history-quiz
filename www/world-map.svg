@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-label="世界文明历史地标离线示意图">
+  <defs>
+    <linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf4f4"/>
+      <stop offset="1" stop-color="#d7e8ea"/>
+    </linearGradient>
+    <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#273a39" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="600" rx="22" fill="url(#ocean)"/>
+  <g stroke="#9fb9b9" stroke-opacity=".22" stroke-width="1">
+    <path d="M0 100H1000M0 200H1000M0 300H1000M0 400H1000M0 500H1000"/>
+    <path d="M100 0V600M200 0V600M300 0V600M400 0V600M500 0V600M600 0V600M700 0V600M800 0V600M900 0V600"/>
+  </g>
+  <g fill="#c9dfc8" stroke="#8eaf99" stroke-width="2" filter="url(#soft)">
+    <path d="M170 150 C220 110 310 105 370 135 C400 160 388 190 350 205 C320 220 320 255 305 285 C290 315 260 330 235 312 C210 290 205 260 180 240 C150 215 145 175 170 150Z"/>
+    <path d="M245 335 C285 325 315 345 318 390 C322 440 300 495 275 520 C255 540 235 515 228 480 C220 440 210 390 245 335Z"/>
+    <path d="M420 225 C445 190 485 180 520 188 C555 175 590 190 600 220 C620 235 600 260 570 270 C540 280 520 295 500 300 C475 305 450 290 438 268 C425 250 410 245 420 225Z"/>
+    <path d="M470 315 C505 290 555 292 590 318 C615 350 608 405 590 445 C570 485 535 502 512 478 C490 455 480 410 468 372 C458 350 455 330 470 315Z"/>
+    <path d="M590 180 C640 130 720 120 790 140 C850 155 875 195 860 228 C840 265 805 275 780 305 C760 330 730 345 700 335 C665 325 640 300 610 280 C575 258 560 225 590 180Z"/>
+    <path d="M660 360 C690 345 720 350 742 372 C760 392 748 418 725 430 C700 442 670 430 655 410 C642 390 642 375 660 360Z"/>
+    <path d="M770 445 C810 425 850 435 875 460 C895 485 880 515 850 528 C815 542 780 528 765 500 C752 475 752 455 770 445Z"/>
+    <path d="M355 82 C380 65 410 70 418 95 C425 125 410 155 385 165 C360 175 345 150 340 125 C335 105 340 92 355 82Z"/>
+  </g>
+  <g fill="#4d6a5e" opacity=".55" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="700">
+    <text x="210" y="195">北美洲</text>
+    <text x="240" y="445">南美洲</text>
+    <text x="448" y="225">欧洲</text>
+    <text x="505" y="380">非洲</text>
+    <text x="685" y="205">亚洲</text>
+    <text x="795" y="528">大洋洲</text>
+  </g>
+  <g fill="#4d6a5e" opacity=".42" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">
+    <text x="18" y="26">世界文明 · 历史地标离线示意图（点击圆点作答）</text>
+    <text x="880" y="585">不会说话的历史</text>
+  </g>
+</svg>

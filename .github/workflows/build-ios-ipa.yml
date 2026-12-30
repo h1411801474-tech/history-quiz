@@ -1,0 +1,81 @@
+name: Build iOS IPA (不会说话的历史)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-14
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Reassemble bundled SQLite DB for iOS
+        run: |
+          if ls ios_db_parts/history_lit_quiz.db.part* 1> /dev/null 2>&1; then
+            mkdir -p www/assets/databases
+            cat ios_db_parts/history_lit_quiz.db.part* > www/assets/databases/history_lit_quiz.db
+            echo '{"databaseList": ["history_lit_quiz.db"]}' > www/assets/databases/databases.json
+            ls -lh www/assets/databases/history_lit_quiz.db
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install npm dependencies & Capacitor iOS
+        run: |
+          npm install
+          npm install @capacitor/ios --no-save || true
+          if [ ! -d "ios" ]; then
+            npx cap add ios
+          fi
+
+      - name: Sync web assets & configure iOS display name
+        run: |
+          npx cap sync ios
+          PLIST="ios/App/App/Info.plist"
+          if [ -f "$PLIST" ]; then
+            /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 不会说话的历史" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 不会说话的历史" "$PLIST"
+            /usr/libexec/PlistBuddy -c "Set :UIFileSharingEnabled true" "$PLIST" || \
+            /usr/libexec/PlistBuddy -c "Add :UIFileSharingEnabled bool true" "$PLIST"
+          fi
+
+      - name: Install CocoaPods dependencies
+        working-directory: ios/App
+        run: |
+          pod install --repo-update
+
+      - name: Build unsigned iOS app with Xcode
+        working-directory: ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p dist_ipa/Payload
+          APP_PATH=$(find ios/App/build/Build/Products/Release-iphoneos -name "*.app" -maxdepth 2 | head -n 1)
+          echo "Found app bundle: $APP_PATH"
+          cp -R "$APP_PATH" dist_ipa/Payload/
+          cd dist_ipa
+          zip -qry "../不会说话的历史_unsigned.ipa" Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 不会说话的历史-iOS-IPA
+          path: 不会说话的历史_unsigned.ipa
+          retention-days: 14

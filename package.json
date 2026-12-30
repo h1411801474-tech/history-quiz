@@ -1,0 +1,24 @@
+{
+  "name": "buhuihua-lishi-mobile",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "不会说话的历史 Capacitor 手机端 v2：离线 SQLite 题库 + 本地账号/雷达/新玩法 + 连接电脑端",
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "build:bridge": "node scripts/build-native-bridge.mjs",
+    "build": "npm run build:web && npm run build:bridge",
+    "sync": "npm run build && npx cap sync android",
+    "build:apk": "npm run sync && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.4",
+    "@capacitor/core": "6.2.4",
+    "@capacitor-community/sqlite": "6.0.2",
+    "@capawesome/capacitor-file-picker": "6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.4",
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8c2f24">
+  <meta name="description" content="不会说话的历史：31 万+ 文学历史题库，电脑手机双端闯关。">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="不会说话的历史">
+  <meta name="format-detection" content="telephone=no">
+  <title>不会说话的历史 · 文学历史双端闯关</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/config.js"></script>
+  <script src="/native-bridge.js"></script>
+</head>
+<body data-screen="home">
+  <div class="app-background" aria-hidden="true">
+    <div class="app-background-image"></div>
+    <div class="app-background-overlay"></div>
+  </div>
+
+  <header class="topbar">
+    <button class="brand" id="brand-home" type="button" aria-label="回到首页">
+      <span class="brand-mark">史</span>
+      <span class="brand-copy">
+        <strong id="brand-name">不会说话的历史</strong>
+        <small>文学 · 历史 · 双端闯关</small>
+      </span>
+    </button>
+    <div class="topbar-actions">
+      <button class="account-chip" id="account-btn" type="button" title="切换 / 管理账号">
+        <span class="account-avatar" id="account-avatar">🧑‍🎓</span>
+        <span class="account-copy">
+          <strong id="account-nickname">访客</strong>
+          <small id="account-title">初入史途 · Lv.1</small>
+        </span>
+        <span class="account-coins" id="account-coins">🪙 120</span>
+      </button>
+      <button class="pill-btn" id="collection-btn" type="button">🏛 藏馆</button>
+      <button class="pill-btn" id="theme-btn" type="button">🎨 主题</button>
+      <button class="pill-btn" id="manage-btn-mobile" type="button">🗂 题库</button>
+      <button class="pill-btn install-btn" type="button" hidden>安装 App</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="side-panel left-panel" aria-label="侧边导航">
+      <section class="side-card">
+        <div class="side-heading">
+          <h2>题库概览</h2>
+          <span class="side-note">实时</span>
+        </div>
+        <div class="side-total">
+          <strong id="side-total">--</strong>
+          <span>道有效题目</span>
+        </div>
+        <p class="side-caption">13 个维度，持续导入扩展</p>
+      </section>
+
+      <section class="side-card">
+        <div class="side-heading">
+          <h2>时间轴</h2>
+          <span class="side-note">分布</span>
+        </div>
+        <div id="side-era-list" class="era-list"></div>
+      </section>
+
+      <section class="side-card selection-card">
+        <div class="side-heading">
+          <h2>当前选择</h2>
+          <span class="side-note">出发</span>
+        </div>
+        <p id="side-mode" class="current-mode">科举闯关</p>
+        <p id="side-category" class="current-category">全部维度</p>
+        <button id="theme-btn-side" class="side-action" type="button">🎨 主题中心</button>
+        <button id="manage-btn" class="side-action" type="button">🗂 题库管理</button>
+      </section>
+
+      <div class="side-footer">
+        <p>不会说话的历史 · 离线可安装</p>
+        <p class="tiny">SQLite WAL · 31 万+ 题库</p>
+      </div>
+    </aside>
+
+    <main class="main-stage">
+      <section id="home-screen" class="screen active" data-screen="home">
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">文学 · 历史 · 文物 · 电影动漫</p>
+            <h1>不会说话的<span>历史</span></h1>
+            <p class="lede">从唐诗宋词到帝王将相，从青铜瓷器到经典电影。换一种玩法，让沉默的史料开口说话。</p>
+          </div>
+          <div class="hero-stats" aria-label="题库概览">
+            <div><strong id="home-total">--</strong><span>题</span></div>
+            <div><strong id="home-category-count">13</strong><span>维度</span></div>
+            <div><strong>6</strong><span>题型</span></div>
+            <div><strong>5</strong><span>玩法</span></div>
+          </div>
+        </header>
+
+        <section class="panel mode-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">玩法模式</p>
+              <h2>选一种节奏，开始闯关</h2>
+            </div>
+            <span class="hint">电脑 / 手机通用</span>
+          </div>
+          <div id="mode-tabs" class="mode-tabs" role="tablist" aria-label="玩法模式"></div>
+          <p id="mode-note" class="mode-note"></p>
+        </section>
+
+        <section id="radar-section" class="panel radar-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">个人档案</p>
+              <h2>五维能力雷达 · 弱项诊断</h2>
+            </div>
+            <button id="profile-btn" class="secondary-btn small" type="button">查看档案</button>
+          </div>
+          <div class="radar-layout">
+            <div id="radar-chart" class="radar-chart" aria-label="五维能力雷达图"></div>
+            <div class="radar-side">
+              <p id="radar-diagnosis" class="radar-diagnosis">正在读取账号能力数据…</p>
+              <div id="radar-bars" class="radar-bars"></div>
+              <button id="weak-train-btn" class="primary-btn" type="button">🎯 一键针对弱项特训</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="classic-panel" class="panel mode-settings" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">科举闯关</p>
+              <h2>选择关卡</h2>
+            </div>
+            <span class="hint">每关 10 题</span>
+          </div>
+          <div id="stage-list" class="stage-list" role="group" aria-label="选择关卡"></div>
+        </section>
+
+        <section id="practice-panel" class="panel mode-settings" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">专项训练</p>
+              <h2>错题本 / 收藏夹 / 微题型</h2>
+            </div>
+            <span class="hint">本地持久化</span>
+          </div>
+          <div id="practice-tabs" class="practice-tabs" role="tablist" aria-label="练习类型"></div>
+          <div id="practice-type-wrap" class="type-practice-wrap" hidden>
+            <label for="practice-type">选择题型</label>
+            <select id="practice-type" class="select-input"></select>
+          </div>
+        </section>
+
+        <section id="daily-panel" class="panel mode-settings daily-panel" hidden>
+          <div class="daily-mark">榜</div>
+          <div>
+            <p class="panel-kicker">每日一榜</p>
+            <h2>今日 15 题 · 跨界精选</h2>
+            <p class="daily-desc">按当天日期固定抽题，自动兼顾历史、文学、文物、电影动漫等维度。完成后颁发今日功名榜。</p>
+            <p id="daily-date" class="daily-date"></p>
+          </div>
+        </section>
+
+        <section id="category-panel" class="panel category-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">题库维度</p>
+              <h2>选择维度</h2>
+            </div>
+            <span class="hint" id="category-hint">先选“全部维度”更稳</span>
+          </div>
+          <button id="all-category" class="category-card category-all" type="button" data-category="" aria-pressed="true">
+            <span class="cat-label">
+              <span class="cat-index">全</span>
+              <span class="cat-name">全部维度</span>
+            </span>
+            <span id="all-category-count" class="cat-count">-- 题</span>
+          </button>
+          <div id="category-grid" class="category-grid" role="group" aria-label="选择题库维度"></div>
+          <div class="quick-challenge-row">
+            <span id="quick-challenge-label" class="quick-challenge-label">当前：全部维度 · 快速 10 题</span>
+            <button id="quick-start-btn" class="primary-btn" type="button">开始维度快练</button>
+          </div>
+        </section>
+
+        <section id="topics-section" class="panel topics-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">精选冒险专题</p>
+              <h2>从一个关键词，走进一段历史</h2>
+            </div>
+            <span class="hint">动态抽取 · 不硬编码死题</span>
+          </div>
+          <div id="topics-grid" class="topics-grid"></div>
+        </section>
+      </section>
+
+      <section id="campaign-screen" class="screen" data-screen="campaign">
+        <header class="subpage-head">
+          <button class="back-hub-btn" type="button">← 返回大厅</button>
+          <div>
+            <p class="panel-kicker">时空行者</p>
+            <h2>时代闯关地图</h2>
+          </div>
+          <label class="difficulty-picker">难度
+            <select id="campaign-difficulty" class="select-input">
+              <option value="1">新手</option>
+              <option value="2">爱好者</option>
+              <option value="3">硬核</option>
+            </select>
+          </label>
+        </header>
+        <p id="campaign-summary" class="subpage-intro"></p>
+        <div id="campaign-map" class="campaign-map"></div>
+      </section>
+
+      <section id="detective-screen" class="screen" data-screen="detective">
+        <header class="subpage-head">
+          <button class="back-hub-btn" type="button">← 返回大厅</button>
+          <div>
+            <p class="panel-kicker">时空侦探</p>
+            <h2>五桩历史悬案</h2>
+          </div>
+          <span id="detective-score" class="subpage-score">本局 0 分</span>
+        </header>
+        <p class="subpage-intro">线索由模糊到清晰，越早猜中得分越高；猜错可继续揭示下一条线索。</p>
+        <div id="detective-board" class="detective-board"></div>
+      </section>
+
+      <section id="timeline-screen" class="screen" data-screen="timeline">
+        <header class="subpage-head">
+          <button class="back-hub-btn" type="button">← 返回大厅</button>
+          <div>
+            <p class="panel-kicker">时间线大挑战</p>
+            <h2>因果与顺序训练</h2>
+          </div>
+          <div class="pill-tabs" id="timeline-tabs">
+            <button class="active" type="button" data-timeline-mode="before-after">之前还是之后</button>
+            <button type="button" data-timeline-mode="ordering">时代排排看</button>
+          </div>
+        </header>
+        <div id="timeline-board" class="timeline-board"></div>
+      </section>
+
+      <section id="arcade-screen" class="screen" data-screen="arcade">
+        <header class="subpage-head">
+          <button class="back-hub-btn" type="button">← 返回大厅</button>
+          <div>
+            <p class="panel-kicker">街机与小游戏</p>
+            <h2>换一种节奏刷历史</h2>
+          </div>
+        </header>
+        <div id="arcade-grid" class="arcade-grid"></div>
+        <div id="arcade-stage" class="arcade-stage"></div>
+      </section>
+
+      <section id="review-screen" class="screen" data-screen="review">
+        <header class="subpage-head">
+          <button class="back-hub-btn" type="button">← 返回大厅</button>
+          <div>
+            <p class="panel-kicker">智能复盘</p>
+            <h2>艾宾浩斯错题 · 笔记 · 每日一榜</h2>
+          </div>
+        </header>
+        <div id="review-grid" class="review-grid"></div>
+        <div id="review-board" class="review-board"></div>
+      </section>
+
+      <section id="notes-screen" class="screen" data-screen="notes">
+        <header class="subpage-head">
+          <button class="back-hub-btn" type="button">← 返回大厅</button>
+          <div>
+            <p class="panel-kicker">我的历史笔记本</p>
+            <h2>随手记下的历史</h2>
+          </div>
+          <button id="notes-export-btn" class="secondary-btn" type="button">导出 Markdown</button>
+        </header>
+        <div class="notes-toolbar">
+          <input id="notes-search" class="search-input" type="search" placeholder="按关键词检索笔记">
+          <button id="notes-search-btn" class="primary-btn" type="button">搜索</button>
+        </div>
+        <div id="notes-list" class="notes-list"></div>
+      </section>
+
+      <section id="collection-screen" class="screen" data-screen="collection">
+        <header class="subpage-head">
+          <button class="back-hub-btn" type="button">← 返回大厅</button>
+          <div>
+            <p class="panel-kicker">时空藏馆 & 图鉴</p>
+            <h2>把历史收进书斋</h2>
+          </div>
+          <span id="collection-coins" class="subpage-score">🪙 0</span>
+        </header>
+        <div id="collection-tabs" class="collection-tabs">
+          <button class="active" type="button" data-collection-tab="gallery">图鉴收藏</button>
+          <button type="button" data-collection-tab="shop">史币兑换</button>
+          <button type="button" data-collection-tab="achievements">成就</button>
+        </div>
+        <div id="collection-body" class="collection-body"></div>
+      </section>
+
+      <section id="profile-screen" class="screen" data-screen="profile">
+        <header class="subpage-head">
+          <button class="back-hub-btn" type="button">← 返回大厅</button>
+          <div>
+            <p class="panel-kicker">个人档案</p>
+            <h2>能力、战绩与存档</h2>
+          </div>
+          <button id="profile-export-btn" class="secondary-btn" type="button">导出存档</button>
+        </header>
+        <div id="profile-body" class="profile-body"></div>
+      </section>
+
+      <section id="quiz-screen" class="screen" data-screen="quiz" aria-live="polite">
+        <div class="quiz-toolbar">
+          <div class="quiz-toolbar-left">
+            <button id="back-btn" class="toolbar-back" type="button">← 返回大厅</button>
+          </div>
+          <div class="quiz-toolbar-center">
+            <div class="quiz-progress-line">
+              <strong id="quiz-mode-label">时空闯关</strong>
+              <span id="quiz-progress-text">第 1 / 10 题</span>
+              <span id="quiz-era-badge" class="quiz-era-badge">隋唐</span>
+            </div>
+            <div class="quiz-progress" aria-hidden="true"><div id="quiz-progress-bar" class="quiz-progress-bar"></div></div>
+            <div class="quiz-meta-line">
+              <span id="quiz-timer" class="quiz-timer">00:00</span>
+              <span id="quiz-hearts" class="quiz-hearts">❤️❤️❤️</span>
+              <span id="quiz-combo" class="quiz-combo">🔥 ×1</span>
+              <span id="quiz-score-text" class="quiz-score-text">0 分</span>
+            </div>
+          </div>
+          <div class="quiz-toolbar-right">
+            <span id="quiz-coins" class="hud-coin">🪙 0</span>
+            <button id="sound-toggle" class="icon-btn" type="button" title="音效开关" aria-label="音效开关">🔊</button>
+            <button id="auto-next-toggle" class="icon-btn" type="button" title="答对 1 秒后自动下一题" aria-label="自动切题">⚡</button>
+            <button id="favorite-btn" class="icon-btn" type="button" title="收藏此题" aria-label="收藏">☆</button>
+            <button id="hide-btn" class="icon-btn" type="button" title="屏蔽此题" aria-label="屏蔽">🚩</button>
+          </div>
+        </div>
+
+        <article id="question-card" class="question-card">
+          <div class="question-meta">
+            <span id="question-type" class="tag"></span>
+            <span id="question-era" class="tag tag-subtle"></span>
+            <span id="question-category" class="tag tag-subtle"></span>
+            <span id="question-pop" class="stars" aria-label="热度"></span>
+            <span id="combo-badge" class="combo-badge" hidden></span>
+          </div>
+          <h2 id="question-text" class="question-text"></h2>
+          <ul id="clue-list" class="clue-list" hidden></ul>
+          <figure id="question-media" class="question-media" hidden>
+            <img id="question-image" alt="文物图片" loading="eager" decoding="async">
+            <figcaption id="image-caption">图中文物</figcaption>
+          </figure>
+          <div id="quiz-props" class="quiz-props">
+            <span class="prop-label">局内道具</span>
+            <button id="prop-fifty" class="prop-btn" type="button">50/50 <small>30🪙</small></button>
+            <button id="prop-hint" class="prop-btn" type="button">锦囊 <small>20🪙</small></button>
+            <button id="prop-skip" class="prop-btn" type="button">跳过 <small>40🪙</small></button>
+            <button id="prop-revive" class="prop-btn" type="button" hidden>续命 <small>50🪙</small></button>
+            <span id="hint-box" class="hint-box" hidden></span>
+          </div>
+          <div id="option-list" class="option-list" role="group" aria-label="答案选项"></div>
+          <div id="feedback" class="feedback" hidden>
+            <div class="feedback-head">
+              <div id="feedback-title" class="feedback-title"></div>
+              <span id="feedback-streak" class="feedback-streak"></span>
+            </div>
+            <p id="feedback-explanation"></p>
+            <p id="feedback-source" class="feedback-source"></p>
+            <div class="note-capture">
+              <input id="feedback-note-input" class="note-input" type="text" placeholder="随手记一条我的历史笔记…" maxlength="300">
+              <button id="feedback-note-save" class="secondary-btn" type="button">保存笔记</button>
+            </div>
+            <div class="feedback-actions">
+              <div class="feedback-secondary-actions">
+                <button id="mark-wrong-btn" class="text-btn" type="button">标记错题</button>
+                <button id="report-btn" class="text-btn" type="button">题目有误</button>
+              </div>
+              <button id="next-btn" class="primary-btn next-btn" type="button">下一题（Enter / 空格）</button>
+            </div>
+          </div>
+          <p class="keyboard-hint">键盘：1-4 作答，Enter / 空格下一题</p>
+        </article>
+      </section>
+
+      <section id="result-screen" class="screen" data-screen="result">
+        <div class="result-card panel">
+          <p id="result-eyebrow" class="eyebrow">本局结束</p>
+          <div id="result-seal" class="result-seal">榜</div>
+          <h1 id="result-rank">秀才</h1>
+          <div id="result-stars" class="result-stars" hidden></div>
+          <p id="result-summary" class="result-summary"></p>
+          <p id="result-coins" class="result-coins"></p>
+          <div class="result-stats">
+            <div><strong id="result-score">0</strong><span>得分</span></div>
+            <div><strong id="result-correct">0</strong><span>答对</span></div>
+            <div><strong id="result-streak">0</strong><span>最高连击</span></div>
+            <div><strong id="result-accuracy">0%</strong><span>正确率</span></div>
+          </div>
+          <div class="result-actions">
+            <button id="again-btn" class="primary-btn" type="button">再来一局</button>
+            <button id="home-btn" class="secondary-btn" type="button">换个玩法</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side-panel right-panel" aria-label="战绩与成就">
+      <section class="side-card score-card">
+        <div class="side-heading">
+          <h2>本局战绩</h2>
+          <span class="side-note">实时</span>
+        </div>
+        <div class="score-row"><span>得分</span><strong id="side-score">0</strong></div>
+        <div class="score-row"><span>连击</span><strong id="side-streak">0</strong></div>
+        <div class="score-row"><span>已答</span><strong id="side-answered">0 / 0</strong></div>
+        <div class="score-row"><span>生命</span><strong id="side-hearts">❤️❤️❤️</strong></div>
+        <div class="score-row score-row-soft"><span>历史最高连斩</span><strong id="side-high-combo">0</strong></div>
+      </section>
+
+      <section class="side-card achievement-card">
+        <div class="side-heading">
+          <h2>成就</h2>
+          <span class="side-note">本地保存</span>
+        </div>
+        <div id="achievement-list" class="achievement-list"></div>
+      </section>
+
+      <section class="side-card install-card">
+        <div class="brand-mark small">装</div>
+        <div>
+          <h3>装到桌面</h3>
+          <p>支持 PWA。手机加到主屏幕，电脑可安装为独立窗口。</p>
+          <button class="ghost-btn install-btn" type="button" hidden>安装应用</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <div id="sticky-bar" class="sticky-action-bar" hidden>
+    <div class="sticky-summary">
+      <span class="sticky-kicker">当前已选</span>
+      <strong id="sticky-mode">科举闯关</strong>
+      <span class="dot">·</span>
+      <span id="sticky-category">全部维度</span>
+    </div>
+    <button id="start-btn" class="primary-btn start-btn" type="button">开始闯关</button>
+  </div>
+
+  <div id="theme-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-theme="1"></div>
+    <section class="modal-card theme-modal-card" role="dialog" aria-modal="true" aria-labelledby="theme-title">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">皮肤</p>
+          <h2 id="theme-title">主题中心</h2>
+        </div>
+        <button id="theme-close" class="modal-close" type="button" aria-label="关闭">×</button>
+      </header>
+
+      <div id="theme-grid" class="theme-grid"></div>
+
+      <section class="theme-section">
+        <div class="section-title"><h3>自定义背景</h3><span class="hint">图片存 IndexedDB，不上传</span></div>
+        <div class="theme-actions">
+          <label class="file-btn">上传本地壁纸<input id="theme-bg-file" type="file" accept="image/*" hidden></label>
+          <button id="theme-bg-clear" class="text-btn" type="button">清除壁纸</button>
+        </div>
+        <label class="range-row">背景模糊度 <input id="theme-blur" type="range" min="0" max="20" step="1"><span id="theme-blur-value">0</span></label>
+        <label class="range-row">背景暗度 / 柔光 <input id="theme-darkness" type="range" min="0" max="85" step="1"><span id="theme-darkness-value">0</span></label>
+      </section>
+
+      <section class="theme-section">
+        <div class="section-title"><h3>自定义配色</h3><span class="hint">实时生效</span></div>
+        <div class="theme-control-grid">
+          <label class="color-row">主强调色 <input id="theme-accent" type="color" value="#8c2f24"></label>
+          <button id="theme-accent-reset" class="text-btn" type="button">恢复主题强调色</button>
+          <label class="range-row">卡片透明度 <input id="theme-opacity" type="range" min="60" max="100" step="1"><span id="theme-opacity-value">88</span></label>
+          <label class="select-row">题干字号
+            <select id="theme-font-size" class="select-input">
+              <option value="1">标准</option>
+              <option value="1.12">大号</option>
+              <option value="1.25">超大</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="theme-section">
+        <div class="section-title"><h3>主题共享</h3><span class="hint">电脑手机互通</span></div>
+        <div class="theme-actions">
+          <button id="theme-export" class="secondary-btn" type="button">导出当前主题 (.json)</button>
+          <label class="secondary-btn file-btn">导入主题 (.json)<input id="theme-import" type="file" accept=".json" hidden></label>
+          <button id="theme-reset" class="text-btn" type="button">恢复默认主题</button>
+        </div>
+      </section>
+
+      <footer class="modal-foot">
+        <span class="hint">主题与壁纸只保存在当前设备</span>
+        <button id="theme-done" class="primary-btn" type="button">完成</button>
+      </footer>
+    </section>
+  </div>
+
+  <div id="manage-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-manage="1"></div>
+    <section class="modal-card manage-modal-card" role="dialog" aria-modal="true" aria-labelledby="manage-title">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">资源库</p>
+          <h2 id="manage-title">题库管理 · 导入 · 抽检</h2>
+        </div>
+        <button id="manage-close" class="modal-close" type="button" aria-label="关闭">×</button>
+      </header>
+
+      <div class="manage-total">
+        <span>当前有效题库</span>
+        <strong id="manage-total">--</strong>
+        <span>题</span>
+      </div>
+      <div id="manage-categories" class="manage-categories"></div>
+
+      <div id="manage-tabs" class="modal-tabs" role="tablist" aria-label="题库管理功能">
+        <button class="modal-tab active" type="button" data-manage-tab="import" role="tab">导入题库</button>
+        <button class="modal-tab" type="button" data-manage-tab="review" role="tab">题库抽检</button>
+        <button class="modal-tab" type="button" data-manage-tab="search" role="tab">关键词搜题</button>
+      </div>
+
+      <section id="manage-import-tab" class="manage-tab-panel" data-manage-panel="import">
+        <div class="manage-section">
+          <h3>导入资源库</h3>
+          <p class="manage-note">电脑端支持 <code>questions</code> / <code>draft_questions</code> 的 <code>.db</code> 和 <code>.json</code>，自动繁转简并去重；手机离线端支持导入完整 <code>.db</code>，导入后无需重启即可刷新统计。</p>
+          <button id="import-pick" class="primary-btn" type="button">选择 .db / .json 文件</button>
+          <input id="import-file" type="file" accept=".db,.sqlite,.sqlite3,.json,.jsonl" hidden>
+          <div id="import-progress" class="import-progress" hidden><div id="import-progress-bar"></div></div>
+          <p id="import-status" class="import-status" aria-live="polite"></p>
+        </div>
+
+        <div id="native-source" class="manage-section" hidden>
+          <h3>手机端数据源</h3>
+          <p class="manage-note">本机离线使用 SQLite 资源库；也可以切到电脑端地址，和电脑共用同一份题库。</p>
+          <div class="source-options">
+            <label><input type="radio" name="native-source-mode" value="local"> 本机离线题库</label>
+            <label><input type="radio" name="native-source-mode" value="server"> 连接电脑端</label>
+          </div>
+          <input id="native-server-url" class="source-url" type="url" placeholder="http://192.168.11.87:8000" autocomplete="off">
+          <button id="native-source-save" class="secondary-btn" type="button">保存并重载</button>
+        </div>
+
+        <div class="manage-section lan-section" id="lan-section">
+          <h3>手机扫码直连</h3>
+          <p id="lan-url" class="manage-note">本机局域网地址加载中…</p>
+          <img id="lan-qr" class="lan-qr" alt="局域网访问二维码" hidden>
+        </div>
+      </section>
+
+      <section id="manage-review-tab" class="manage-tab-panel" data-manage-panel="review" hidden>
+        <div class="review-toolbar">
+          <select id="review-category" class="select-input" aria-label="抽检维度"></select>
+          <button id="review-random" class="primary-btn" type="button">随机抽检 20 题</button>
+        </div>
+        <p class="manage-note">抽检包含当前已下架题目，可直接编辑题干、选项、解析，或屏蔽 / 恢复。</p>
+        <div id="review-list" class="admin-list"></div>
+      </section>
+
+      <section id="manage-search-tab" class="manage-tab-panel" data-manage-panel="search" hidden>
+        <div class="review-toolbar">
+          <input id="search-input" class="search-input" type="search" placeholder="输入题干、选项或解析关键词" autocomplete="off">
+          <button id="search-btn" class="primary-btn" type="button">搜索</button>
+        </div>
+        <p class="manage-note">支持繁体关键词自动转简体搜索，结果可直接编辑或上下架。</p>
+        <div id="search-list" class="admin-list"></div>
+      </section>
+
+      <footer class="modal-foot">
+        <button id="manage-refresh" class="text-btn" type="button">刷新统计</button>
+        <button id="manage-done" class="secondary-btn" type="button">完成</button>
+      </footer>
+    </section>
+  </div>
+
+  <div id="account-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-account="1"></div>
+    <section class="modal-card account-modal-card" role="dialog" aria-modal="true" aria-labelledby="account-modal-title">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">本地档案</p>
+          <h2 id="account-modal-title">账号中心</h2>
+        </div>
+        <button id="account-close" class="modal-close" type="button" aria-label="关闭">×</button>
+      </header>
+      <p class="manage-note">账号与进度只保存在本机 <code>user_profiles.db</code>；切换题库不会丢账号。首次使用可快速开始或创建专属账号。</p>
+      <div id="account-list" class="account-list"></div>
+      <section class="account-create">
+        <h3>创建专属账号</h3>
+        <div class="account-form-row">
+          <input id="account-nickname-input" class="admin-input" placeholder="自定义昵称" maxlength="20">
+          <input id="account-pin-input" class="admin-input" placeholder="可选 4 位 PIN" maxlength="4" inputmode="numeric">
+        </div>
+        <div id="account-avatar-picker" class="avatar-picker">
+          <button type="button" data-avatar="🧑‍🎓" class="active">🧑‍🎓</button>
+          <button type="button" data-avatar="🧙">🧙</button>
+          <button type="button" data-avatar="🐱">🐱</button>
+          <button type="button" data-avatar="🦊">🦊</button>
+          <button type="button" data-avatar="🏯">🏯</button>
+          <button type="button" data-avatar="📜">📜</button>
+          <button type="button" data-avatar="🎬">🎬</button>
+          <button type="button" data-avatar="🧪">🧪</button>
+        </div>
+        <button id="account-create-btn" class="primary-btn" type="button">创建并切换</button>
+      </section>
+      <section class="account-transfer">
+        <h3>存档迁移</h3>
+        <div class="account-transfer-actions">
+          <button id="account-export-btn" class="secondary-btn" type="button">导出当前存档 (.json)</button>
+          <label class="secondary-btn file-btn">导入存档 (.json)<input id="account-import-file" type="file" accept=".json" hidden></label>
+          <button id="account-legacy-btn" class="text-btn" type="button">导入旧版战绩</button>
+        </div>
+      </section>
+      <footer class="modal-foot">
+        <button id="account-profile-btn" class="text-btn" type="button">查看个人档案</button>
+        <button id="account-done" class="secondary-btn" type="button">完成</button>
+      </footer>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+<script src="./theme-customizer.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# 自动忽略无需上传到 GitHub 的目录与超大单文件
+node_modules/
+android/
+ios/
+dist_ipa/
+*.apk
+*.ipa
+www/assets/databases/*.db
+.DS_Store
+Thumbs.db
