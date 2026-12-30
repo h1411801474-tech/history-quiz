@@ -139,10 +139,11 @@
         if (selectedDim) localStorage.setItem(DIM_KEY, selectedDim);
         else localStorage.removeItem(DIM_KEY);
         renderDimBadge();
-    mountBottomNav();
       };
     }
     renderDimBadge();
+    mountBottomNav();
+    injectMobileLayoutCSS();
     mask.onclick = (e) => { if (e.target === mask) mask.style.display = "none"; };
     mask.querySelector("#qh-theme-close").onclick = () => { mask.style.display = "none"; };
     mask.querySelector("#qh-apply-custom").onclick = () => {
@@ -354,6 +355,50 @@
       if (hit) { hit.click(); return true; }
     }
     return false;
+  }
+
+  function injectMobileLayoutCSS() {
+    if (document.getElementById("qh-mobile-layout-css")) return;
+    const st = document.createElement("style");
+    st.id = "qh-mobile-layout-css";
+    st.textContent = `
+      @media (max-width: 820px) {
+        html, body { overflow-x: hidden !important; -webkit-tap-highlight-color: transparent; }
+        body { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important; }
+        header, .topbar, .app-header, .nav-header {
+          padding: 8px 12px !important;
+          gap: 6px !important;
+          flex-wrap: wrap !important;
+        }
+        main, .container, .app-shell, .view-shell, .lobby-shell, section {
+          padding-left: 10px !important;
+          padding-right: 10px !important;
+          max-width: 100vw !important;
+          box-sizing: border-box !important;
+        }
+        .card, .panel, .mode-card, .section-card, .hero-card {
+          padding: 12px 14px !important;
+          margin-bottom: 10px !important;
+          border-radius: 14px !important;
+        }
+        .mode-grid, .modes-grid, .cards-grid, .feature-grid {
+          display: grid !important;
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+          gap: 10px !important;
+        }
+        h1 { font-size: 20px !important; line-height: 1.3 !important; }
+        h2 { font-size: 17px !important; line-height: 1.3 !important; }
+        button { touch-action: manipulation; }
+      }
+      #qh-theme-fab {
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 12px !important;
+        width: 40px !important;
+        height: 40px !important;
+        font-size: 18px !important;
+      }
+    `;
+    document.head.appendChild(st);
   }
 
   function mountBottomNav() {
